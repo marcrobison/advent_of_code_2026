@@ -1,8 +1,10 @@
 BUILDDIR=build
+COMMON=../common/common.c
+CFLAGS=-I../common
 
 run:
 	mkdir -p $(BUILDDIR)
-	gcc main.c -o $(BUILDDIR)/prog && $(BUILDDIR)/prog
+	gcc $(CFLAGS) $(COMMON) main.c -o $(BUILDDIR)/prog && $(BUILDDIR)/prog
 
 clean:
 	rm -rf build
