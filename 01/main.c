@@ -46,6 +46,7 @@ int main(void) {
 	size_t n_crates = num_lines(f);
 	int max_prod = find_max_product(f, n_crates);
 	printf("flag: %d\n", max_prod);
+	fclose(f);
 
 	return EXIT_SUCCESS;
 }
