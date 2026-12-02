@@ -42,7 +42,13 @@ int find_max_product(FILE *f, size_t n_crates) {
 }
 
 int main(void) {
-	FILE *f = fopen("inputs/input", "r");
+	char const *fname = "inputs/input";
+	FILE *f = fopen(fname, "r");
+	if (f == NULL) {
+		perror(fname);
+		return EXIT_FAILURE;
+	}
+
 	size_t n_crates = num_lines(f);
 	int max_prod = find_max_product(f, n_crates);
 	printf("flag: %d\n", max_prod);
