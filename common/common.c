@@ -38,7 +38,7 @@ void fill_array_from_file(FILE *f, char *arr, size_t arr_size,
 	arr[idx] = '\0';
 }
 
-char *read_file(char *path) {
+char *read_file(char *path, bool skip_newlines) {
 	FILE *f = fopen(path, "r");
 	if (f == NULL) {
 		perror(path);
@@ -51,7 +51,7 @@ char *read_file(char *path) {
 	char *contents = malloc(size);
 	if (contents == NULL)
 		return NULL;
-	fill_array_from_file(f, contents, size, false);
+	fill_array_from_file(f, contents, size, skip_newlines);
 	fclose(f);
 	return contents;
 }
